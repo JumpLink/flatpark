@@ -1,0 +1,29 @@
+# Moonshine's Spanish model (tiny-streaming-es) for Speech Recognizer, mounted at
+# /app/share/atoll-speech/extensions/es. apply_extra.sh unpacks the model from Atoll's package
+# atoll-speech-model-es (the maker's files, unmodified) into extra/tiny-streaming-es, which atoll-speech-service puts on the
+# service's model path.
+id: org.atollos.Speech.Recognizer.Model.es
+branch: stable
+runtime: org.atollos.Speech.Recognizer
+runtime-version: stable
+sdk: org.gnome.Sdk//51
+build-extension: true
+separate-locales: false
+modules:
+  - name: model
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh ${FLATPAK_DEST}/bin/apply_extra
+      - install -Dm644 org.atollos.Speech.Recognizer.Model.es.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+    sources:
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: model.deb
+        url: https://github.com/atoll-os/atoll/releases/download/pkg/atoll-speech-models/1/atoll-speech-model-es_2026.08.24-0%2Batoll1_all.deb
+        sha256: 1332f29b8483e43c9c8bcc69262b8bfb2a792c2522ddc90b18de7f5940d807d6
+        size: 26428744
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: org.atollos.Speech.Recognizer.Model.es.metainfo.xml

@@ -1,0 +1,104 @@
+# Speech Recognizer: atoll-speech, the session D-Bus service org.atollos.Speech.Recognizer, and its command-line client.
+# Apps hand it a file descriptor with audio and get the text back on another; nothing goes over the network.
+#
+# Three downloads, unpacked by apply_extra.sh into /app/extra: atoll-speech's own release (built in the GNOME 51 SDK
+# by atoll-os/atoll's Speech Flatpak workflow), and Moonshine's and Vosk's releases for the recognisers' libraries.
+# The models are extensions, org.atollos.Speech.Recognizer.Model.<language>, one per language.
+id: org.atollos.Speech.Recognizer
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: atoll-speech-recognize
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  # where apply_extra.sh puts Moonshine's and Vosk's libraries; the service looks there first
+  - --env=ATOLL_SPEECH_LIBRARY_PATH=/app/extra/lib
+add-extensions:
+  # one per language, e.g. org.atollos.Speech.Recognizer.Model.de, mounted at
+  # /app/share/atoll-speech/extensions/de with the model in extra/; atoll-speech-service puts each on
+  # the service's model path. Users install the languages they speak.
+  org.atollos.Speech.Recognizer.Model:
+    directory: share/atoll-speech/extensions
+    subdirectories: true
+    no-autodownload: true
+    autodelete: true
+modules:
+  - name: atoll-speech
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 atoll-speech-service /app/bin/atoll-speech-service
+      - install -Dm755 atoll-speech-recognize /app/bin/atoll-speech-recognize
+      - install -Dm755 atoll-speech-desktop /app/bin/atoll-speech-desktop
+      - mkdir -p /app/share/atoll-speech/extensions
+      # D-Bus activation starts the service by its name, from the host and from other sandboxes
+      - install -Dm644 org.atollos.Speech.Recognizer.service -t /app/share/dbus-1/services
+      - install -Dm644 org.atollos.Speech.Recognizer.desktop -t /app/share/applications
+      - install -Dm644 org.atollos.Speech.Recognizer.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 org.atollos.Speech.Recognizer.svg -t /app/share/icons/hicolor/scalable/apps
+    sources:
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: atoll-speech.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/atoll-os/atoll/releases/download/pkg/atoll-speech/0.2.0/atoll-speech-0.2.0-linux-x86_64.tar.xz
+        sha256: 72062553d008154575cfd4f2c0aa40aca99e776f7b902e57908f24a384c86e55
+        size: 29588
+      - type: extra-data
+        filename: atoll-speech.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/atoll-os/atoll/releases/download/pkg/atoll-speech/0.2.0/atoll-speech-0.2.0-linux-aarch64.tar.xz
+        sha256: 1dde8d9787351c90e890e1ec6b764bad838dd5bfabf8026d5d011abec1e0f713
+        size: 27088
+      # END MANAGED EXTRA-DATA
+      # Moonshine's and Vosk's libraries are held at the releases atoll-speech is built and tested against
+      # (atoll/speech/moonshine-api.h, atoll/speech-models/build.sh in atoll-os/atoll): a new release can change
+      # the C API the service loads at run time, so they move only together with atoll-speech.
+      - type: extra-data
+        filename: moonshine.tar.gz
+        only-arches:
+          - x86_64
+        url: https://github.com/moonshine-ai/moonshine/releases/download/v0.1.6/moonshine-voice-linux-x86_64.tar.gz
+        sha256: 0e6074838d47f174b0188533f1819d502f376e77dccb771df5c09380737b76ec
+        size: 14692231
+      - type: extra-data
+        filename: moonshine.tar.gz
+        only-arches:
+          - aarch64
+        url: https://github.com/moonshine-ai/moonshine/releases/download/v0.1.6/moonshine-voice-linux-arm64.tar.gz
+        sha256: 1e0a88f27c428cab43590ce1635fe122406ef9e70236b58d077daf4b95cf162c
+        size: 13423532
+      - type: extra-data
+        filename: vosk.zip
+        only-arches:
+          - x86_64
+        url: https://github.com/alphacep/vosk-api/releases/download/v0.3.45/vosk-linux-x86_64-0.3.45.zip
+        sha256: bbdc8ed85c43979f6443142889770ea95cbfbc56cffb5c5dcd73afa875c5fbb2
+        size: 7185065
+      - type: extra-data
+        filename: vosk.zip
+        only-arches:
+          - aarch64
+        url: https://github.com/alphacep/vosk-api/releases/download/v0.3.45/vosk-linux-aarch64-0.3.45.zip
+        sha256: 45e95d37755deb07568e79497d7feba8c03aee5a9e071df29961aa023fd94541
+        size: 2367582
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: atoll-speech-service
+      - type: file
+        path: atoll-speech-recognize
+      - type: file
+        path: atoll-speech-desktop
+      - type: file
+        path: org.atollos.Speech.Recognizer.service
+      - type: file
+        path: org.atollos.Speech.Recognizer.desktop
+      - type: file
+        path: org.atollos.Speech.Recognizer.metainfo.xml
+      - type: file
+        path: org.atollos.Speech.Recognizer.svg

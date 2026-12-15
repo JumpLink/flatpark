@@ -1,0 +1,9 @@
+#!/bin/sh
+# The Exec of org.atollos.Speech.Recognizer.service: atoll-speech, with every installed model on its model path.
+# A model extension is mounted at /app/share/atoll-speech/extensions/<name>, its model unpacked in extra/. Which ones
+# are there depends on what the user installed, so the list is built here and not in the manifest's finish-args.
+for d in /app/share/atoll-speech/extensions/*/extra; do
+	[ -d "$d" ] && ATOLL_SPEECH_MODEL_PATH=${ATOLL_SPEECH_MODEL_PATH:+$ATOLL_SPEECH_MODEL_PATH:}$d
+done
+export ATOLL_SPEECH_MODEL_PATH
+exec /app/extra/atoll-speech/libexec/atoll-speech "$@"

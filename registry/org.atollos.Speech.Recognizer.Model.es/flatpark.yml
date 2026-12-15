@@ -1,0 +1,19 @@
+id: org.atollos.Speech.Recognizer.Model.es
+name: Spanish for Speech Recognizer
+summary: Moonshine's Spanish model for Speech Recognizer
+source_url: https://github.com/atoll-os/atoll
+build:
+  manifest: org.atollos.Speech.Recognizer.Model.es.yml
+  branch: stable
+  mode: extra-data
+  extends: org.atollos.Speech.Recognizer
+catalog:
+  category: AI
+  tags: [Speech, Dictation, Spanish]
+update:
+  command: ./resolve-update.sh
+  # atoll-os/atoll also releases the rest of the Atoll distribution; only pkg/atoll-speech-models/<version>,
+  # titled atoll-speech-models/<version>, carries the models
+  stale_ignore: '^(?!(pkg/)?atoll-speech-models/)'
+policy:
+  proprietary: false

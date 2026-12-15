@@ -1,0 +1,19 @@
+#!/bin/sh
+# The terminal the application menu opens: which models are installed, and how to use the client.
+models=$(gdbus call --session --dest org.atollos.Speech.Recognizer --object-path /org/atollos/Speech/Recognizer \
+	--method org.freedesktop.DBus.Properties.Get org.atollos.Speech.Recognizer Models 2>/dev/null |
+	grep -o "('[^']*', '[^']*'" | sed "s/^('\([^']*\)', '\([^']*\)'$/  \1: \2/")
+printf '%s\n' 'Speech Recognizer' ''
+if [ -n "$models" ]; then
+	printf '%s\n' 'Installed models:' "$models"
+else
+	printf '%s\n' 'No model is installed. Install one from a terminal, for example:' \
+		'  flatpak install flatpark org.atollos.Speech.Recognizer.Model.en'
+fi
+printf '%s\n' '' \
+	'Run atoll-speech-recognize FILE with a WAV file (or 16 kHz mono 16-bit samples) to print what it says.' \
+	'This terminal sees only its own folder. From your own terminal, pass the file on standard input:' \
+	'  flatpak run org.atollos.Speech.Recognizer - < speech.wav' \
+	'Type exit or press Ctrl+D to close.' ''
+cd "$HOME" || exit 1
+exec /bin/sh -i
