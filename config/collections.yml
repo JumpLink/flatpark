@@ -314,10 +314,12 @@ collections:
       en: >-
         Desktop apps by Pascal Garber (JumpLink), packaged by their developer:
         Beifahrer, a browser bridge for AI agents under a per-site policy you
-        control, and Steuererklärung, an app for taxes and bookkeeping.
+        control, Steuererklärung, an app for taxes and bookkeeping, and Speech
+        Recognizer, offline speech recognition for apps on the session bus.
     groups:
       - title:
           en: Apps
         apps:
           - eu.jumplink.beifahrer
           - eu.jumplink.Steuererklaerung
+          - org.atollos.Speech.Recognizer
