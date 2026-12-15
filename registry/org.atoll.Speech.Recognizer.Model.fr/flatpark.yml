@@ -1,0 +1,19 @@
+id: org.atoll.Speech.Recognizer.Model.fr
+name: French for Speech Recognizer
+summary: Vosk's French model for Speech Recognizer
+source_url: https://github.com/atoll-os/atoll
+build:
+  manifest: org.atoll.Speech.Recognizer.Model.fr.yml
+  branch: stable
+  mode: extra-data
+  extends: org.atoll.Speech.Recognizer
+catalog:
+  category: AI
+  tags: [Speech, Dictation, French]
+update:
+  command: ./resolve-update.sh
+  # atoll-os/atoll also releases the rest of the Atoll distribution; only pkg/atoll-speech-models/<version>,
+  # titled atoll-speech-models/<version>, carries the models
+  stale_ignore: '^(?!(pkg/)?atoll-speech-models/)'
+policy:
+  proprietary: false

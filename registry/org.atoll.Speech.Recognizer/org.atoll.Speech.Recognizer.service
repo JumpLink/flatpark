@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.atoll.Speech.Recognizer
+Exec=/app/bin/atoll-speech-service

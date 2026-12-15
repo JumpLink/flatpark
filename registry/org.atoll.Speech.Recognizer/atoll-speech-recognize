@@ -1,0 +1,3 @@
+#!/bin/sh
+# The command-line client from atoll-speech's download; it asks the service over the session bus.
+exec /app/extra/atoll-speech/bin/atoll-speech-recognize "$@"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>org.atoll.Speech.Recognizer.Model.es</id>
+  <extends>org.atoll.Speech.Recognizer</extends>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Spanish for Speech Recognizer</name>
+  <summary>Moonshine's Spanish model for Speech Recognizer</summary>
+  <developer id="org.atoll">
+    <name>Atoll</name>
+  </developer>
+  <url type="homepage">https://github.com/moonshine-ai/moonshine</url>
+  <url type="vcs-browser">https://github.com/atoll-os/atoll/tree/main/atoll/speech-models</url>
+  <url type="bugtracker">https://github.com/flatpark/flatpark/issues</url>
+  <description>
+    <p>Lets Speech Recognizer understand Spanish. The model, tiny-streaming-es, is Moonshine's own, unmodified; it is downloaded when you install this extension, from Atoll's package of it.</p>
+    <p>Speech Recognizer finds it the next time it starts. Apps that offer a language choice list it as es.</p>
+  </description>
+  <releases>
+    <release version="2026.08.24-0+atoll1" date="2026-12-15"/>
+  </releases>
+</component>

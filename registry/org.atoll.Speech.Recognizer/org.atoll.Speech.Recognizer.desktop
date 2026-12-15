@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Speech Recognizer
+Comment=Turn speech into text on this computer, for the apps that ask for it
+Exec=atoll-speech-desktop
+Terminal=true
+Type=Application
+Categories=Utility;Accessibility;ConsoleOnly;
+Keywords=dictation;speech;voice;transcription;
+Icon=org.atoll.Speech.Recognizer
+StartupNotify=false

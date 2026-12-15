@@ -1,0 +1,23 @@
+id: org.atoll.Speech.Recognizer
+name: Speech Recognizer
+summary: Speech recognition on your own computer, for the apps that ask for it
+source_url: https://github.com/atoll-os/atoll
+build:
+  manifest: org.atoll.Speech.Recognizer.yml
+  branch: stable
+  mode: extra-data
+  arches: [x86_64, aarch64]
+catalog:
+  category: AI
+  # atoll-os is upstream, and its maintainer opens the PR (docs/reference/upstream-approvals.md)
+  upstream_approved: true
+  tags: [Speech, Dictation, Accessibility, Offline]
+  interface: cli
+update:
+  command: ./resolve-update.sh
+  # atoll-os/atoll also releases the rest of the Atoll distribution (atoll/<version>, pkg/<package>/<version>,
+  # image/<device>/<version>); only pkg/atoll-speech/<version>, titled atoll-speech/<version>, is this package
+  stale_ignore: '^(?!(pkg/)?atoll-speech/)'
+policy:
+  proprietary: false
+  dangerous_permissions: []
